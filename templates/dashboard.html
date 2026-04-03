@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="page-shell">
+
+    <div class="container">
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-title">Inventario de Farmacia</div>
+                <div class="brand-subtitle">Panel principal del sistema</div>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="btn-link btn-danger" id="cerrarSesion">
+                Cerrar sesion
+            </a>
+        </div>
+
+        <div class="hero-card">
+            <h1>Bienvenido</h1>
+            <p>
+                Desde este panel puedes acceder al listado de medicamentos
+                y gestionar el inventario de la farmacia de forma sencilla.
+            </p>
+
+            <div class="quick-actions">
+                <a href="{{ url_for('listar_medicamentos') }}" class="btn-link" id="verMedicamentos">
+                    Ver lista de medicamentos
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>

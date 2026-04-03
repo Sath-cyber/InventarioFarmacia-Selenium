@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar medicamento</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="page-shell">
+
+    <div class="container">
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-title">Inventario de Farmacia</div>
+                <div class="brand-subtitle">Actualizacion de medicamento registrado</div>
+            </div>
+
+            <a href="{{ url_for('listar_medicamentos') }}" class="btn-link btn-secondary">
+                Volver
+            </a>
+        </div>
+
+        <div class="content-grid">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Editar medicamento</h2>
+                </div>
+
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" name="nombre" id="nombre" value="{{ medicamento.nombre }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="precio">Precio:</label>
+                        <input type="number" step="0.01" name="precio" id="precio" value="{{ medicamento.precio }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cantidad">Cantidad:</label>
+                        <input type="number" name="cantidad" id="cantidad" value="{{ medicamento.cantidad }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fecha_vencimiento">Fecha de vencimiento:</label>
+                        <input type="text" name="fecha_vencimiento" id="fecha_vencimiento" value="{{ medicamento.fecha_vencimiento }}">
+                    </div>
+
+                    <button type="submit" id="actualizarMedicamento">Actualizar</button>
+                </form>
+
+                {% if error %}
+                    <p class="error" id="error">{{ error }}</p>
+                {% endif %}
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Detalle del proceso</h3>
+                </div>
+
+                <p>Modifica la información necesaria y guarda los cambios para actualizar el inventario.</p>
+                <p>La fecha debe mantenerse en formato <strong>dd/mm/aaaa</strong>.</p>
+                <p>Si algún campo queda vacío, el sistema mostrará un mensaje de error.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Medicamentos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="page-shell">
+
+    <div class="container">
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-title">Inventario de Farmacia</div>
+                <div class="brand-subtitle">Listado y gestion de medicamentos</div>
+            </div>
+
+            <div class="actions-row">
+                <a href="{{ url_for('dashboard') }}" class="btn-link btn-secondary" id="volverDashboard">
+                    Dashboard
+                </a>
+                <a href="{{ url_for('agregar_medicamento') }}" class="btn-link" id="agregarMedicamento">
+                    Agregar medicamento
+                </a>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Lista de medicamentos</h2>
+            </div>
+
+            {% if medicamentos %}
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Precio</th>
+                            <th>Cantidad</th>
+                            <th>Fecha de vencimiento</th>
+                            <th>Acciones</th>
+                        </tr>
+
+                        {% for m in medicamentos %}
+                        <tr>
+                            <td>{{ m.id }}</td>
+                            <td>{{ m.nombre }}</td>
+                            <td>{{ m.precio }}</td>
+                            <td>{{ m.cantidad }}</td>
+                            <td>{{ m.fecha_vencimiento }}</td>
+                            <td class="actions-cell">
+                                <a href="{{ url_for('editar_medicamento', id=m.id) }}" class="btn-link btn-small">
+                                    Editar
+                                </a>
+
+                                <a href="{{ url_for('eliminar_medicamento', id=m.id) }}" class="btn-link btn-danger btn-small">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+            {% else %}
+                <p class="info-empty" id="listaVacia">No hay medicamentos registrados.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
