@@ -54,7 +54,7 @@ def test_login_campos_vacios(driver):
     time.sleep(1)
     guardar_captura(driver, "login_campos_vacios.png")
 
-    assert "Por favor, complete el formulario" in driver.page_source
+    assert "Por favor, inserte los datos" in driver.page_source
 
 def test_login_sin_usuario(driver):
     driver.get(BASE_URL)
