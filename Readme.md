@@ -41,8 +41,8 @@ Se capturan automaticamente imagenes de cada una de las pruebas que se realiza
 
 ## Datos para poder ingresar al sistema
 
-Email: sathadmin@farmacenter.com
-Contraseña: Admin2508*
+- Email: sathadmin@farmacenter.com
+- Contraseña: Admin2508*
 
 ## Como ejecutar el sistema
 
