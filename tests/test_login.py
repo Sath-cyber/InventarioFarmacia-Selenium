@@ -77,3 +77,4 @@ def test_login_sin_contraseña(driver):
     guardar_captura(driver, "login_sin_contraseña.png")
 
     assert "Por favor, inserte la contraseña" in driver.page_source
+

@@ -136,3 +136,4 @@ def test_eliminar_medicamento(driver):
     guardar_captura(driver, "crud_eliminar_medicamento.png")
 
     assert "Paracetamol" not in driver.page_source
+

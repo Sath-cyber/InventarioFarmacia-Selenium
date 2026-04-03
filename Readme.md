@@ -53,3 +53,4 @@ Se capturan automaticamente imagenes de cada una de las pruebas que se realiza
 ## Reportes e documentacion
 
 Al ya tener el programa corriendo, se puede usar en la terminal "pytest tests/ -v" para hacer las pruebas, para generar los reportes en html, se usa "pytest tests/ --html=reportes/reporte_general.html --self-contained-html"
+
