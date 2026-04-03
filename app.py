@@ -11,12 +11,10 @@ DATABASE = "inventario.db"
 USUARIO = "sathadmin@farmacenter.com"
 PASSWORD = "Admin2508*"
 
-
 def get_db_connection():
     conn = sqlite3.connect(DATABASE)
     conn.row_factory = sqlite3.Row
     return conn
-
 
 def init_db():
     conn = get_db_connection()
@@ -35,14 +33,12 @@ def init_db():
     conn.commit()
     conn.close()
 
-
 def validar_fecha(fecha_texto):
     try:
         datetime.strptime(fecha_texto, "%d/%m/%Y")
         return True
     except ValueError:
         return False
-
 
 def login_requerido(func):
     @wraps(func)
@@ -52,14 +48,12 @@ def login_requerido(func):
         return func(*args, **kwargs)
     return envoltura
 
-
 @app.after_request
 def evitar_cache(response):
     response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
     response.headers["Pragma"] = "no-cache"
     response.headers["Expires"] = "0"
     return response
-
 
 @app.route("/", methods=["GET", "POST"])
 def login():
@@ -73,7 +67,7 @@ def login():
         if not username and not password:
             return render_template(
                 "login.html",
-                error="Por favor, complete el formulario"
+                error="Por favor, inserte los datos"
             )
 
         if not username:
@@ -99,18 +93,15 @@ def login():
 
     return render_template("login.html", error=None)
 
-
 @app.route("/logout")
 def logout():
     session.clear()
     return redirect(url_for("login"))
 
-
 @app.route("/dashboard")
 @login_requerido
 def dashboard():
     return render_template("dashboard.html")
-
 
 @app.route("/medicamentos")
 @login_requerido
@@ -119,7 +110,6 @@ def listar_medicamentos():
     medicamentos = conn.execute("SELECT * FROM medicamentos").fetchall()
     conn.close()
     return render_template("medicamentos.html", medicamentos=medicamentos)
-
 
 @app.route("/agregar", methods=["GET", "POST"])
 @login_requerido
@@ -168,7 +158,6 @@ def agregar_medicamento():
         return redirect(url_for("listar_medicamentos"))
 
     return render_template("agregar_medicamento.html")
-
 
 @app.route("/editar/<int:id>", methods=["GET", "POST"])
 @login_requerido
@@ -237,7 +226,6 @@ def editar_medicamento(id):
     conn.close()
     return render_template("editar_medicamento.html", medicamento=medicamento)
 
-
 @app.route("/eliminar/<int:id>")
 @login_requerido
 def eliminar_medicamento(id):
@@ -246,7 +234,6 @@ def eliminar_medicamento(id):
     conn.commit()
     conn.close()
     return redirect(url_for("listar_medicamentos"))
-
 
 if __name__ == "__main__":
     init_db()

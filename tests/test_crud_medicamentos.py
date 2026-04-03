@@ -7,17 +7,14 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
 
-
 BASE_URL = "http://127.0.0.1:5000"
 SCREENSHOTS_DIR = "screenshots"
 DATABASE = "inventario.db"
-
 
 def guardar_captura(driver, nombre_archivo):
     os.makedirs(SCREENSHOTS_DIR, exist_ok=True)
     ruta = os.path.join(SCREENSHOTS_DIR, nombre_archivo)
     driver.save_screenshot(ruta)
-
 
 def limpiar_medicamentos():
     conn = sqlite3.connect(DATABASE)
@@ -25,7 +22,6 @@ def limpiar_medicamentos():
     cursor.execute("DELETE FROM medicamentos")
     conn.commit()
     conn.close()
-
 
 @pytest.fixture
 def driver():
@@ -35,11 +31,9 @@ def driver():
     yield driver
     driver.quit()
 
-
 @pytest.fixture(autouse=True)
 def preparar_datos():
     limpiar_medicamentos()
-
 
 def iniciar_sesion(driver):
     driver.get(BASE_URL)
@@ -47,7 +41,6 @@ def iniciar_sesion(driver):
     driver.find_element(By.ID, "password").send_keys("Admin2508*")
     driver.find_element(By.ID, "loginBtn").click()
     time.sleep(1)
-
 
 def test_crear_medicamento(driver):
     iniciar_sesion(driver)
@@ -72,7 +65,6 @@ def test_crear_medicamento(driver):
     assert "30" in driver.page_source
     assert "15/12/2026" in driver.page_source
 
-
 def test_visualizar_lista_medicamentos(driver):
     iniciar_sesion(driver)
 
@@ -82,7 +74,6 @@ def test_visualizar_lista_medicamentos(driver):
     guardar_captura(driver, "crud_visualizar_lista_vacia.png")
 
     assert "Lista de medicamentos" in driver.page_source
-
 
 def test_editar_medicamento(driver):
     iniciar_sesion(driver)
@@ -119,7 +110,6 @@ def test_editar_medicamento(driver):
 
     assert "150.0" in driver.page_source or "150" in driver.page_source
     assert "55" in driver.page_source
-
 
 def test_eliminar_medicamento(driver):
     iniciar_sesion(driver)
